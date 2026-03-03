@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Product Filter</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; padding: 24px; background: #fff; color: #333; }
+        h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; }
+        .controls { margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+        select { padding: 8px 16px; border: 1px solid #ccc; font-size: 0.875rem; }
+        button { 
+            padding: 8px 16px; 
+            background: #000; 
+            color: #fff; 
+            border: 1px solid #000; 
+            cursor: pointer; 
+            font-size: 0.875rem; 
+        }
+        button:hover { background: #333; }
+        #filterResult { margin-top: 20px; }
+        .product-name-item { font-weight: 600; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+
+    <h1>Filter Products</h1>
+    
+    <div class="controls">
+        <label for="categorySelect">Choose a category:</label>
+        <select id="categorySelect">
+            <option value="">--Select Category--</option>
+        </select>
+        <button id="filterBtn">Filter</button>
+    </div>
+
+    <div id="filterResult">
+        </div>
+
+    <script>
+        $(document).ready(function() {
+            var allProducts = [];
+
+            $.get('products.json', function(data) {
+                allProducts = (typeof data === "string") ? JSON.parse(data) : data;
+                
+                var categories = new Set();
+                allProducts.forEach(product => {
+                    product.categories.forEach(cat => categories.add(cat));
+                });
+
+                categories.forEach(cat => {
+                    $('#categorySelect').append(`<option value="${cat}">${cat}</option>`);
+                });
+            });
+
+            $('#filterBtn').click(function() {
+                var selectedCat = $('#categorySelect').val();
+                var displayHtml = "";
+
+                if (!selectedCat) {
+                    displayHtml = "<p>Please select a category first.</p>";
+                } else {
+                    var filtered = allProducts.filter(p => p.categories.includes(selectedCat));
+
+                    if (filtered.length > 0) {
+                        filtered.forEach(p => {
+                            displayHtml += `<div class="product-name-item">${p.name}</div>`;
+                        });
+                    } else {
+                        displayHtml = "<p>No products found in this category.</p>";
+                    }
+                }
+
+                $('#filterResult').html(displayHtml);
+            });
+        });
+    </script>
+
+</body>
+</html>

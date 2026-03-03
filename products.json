@@ -1,0 +1,62 @@
+[
+    {
+        "name": "Vintage T-shirt",
+        "description": "Tie-die Grateful Dead T-shirt",
+        "price": 35,
+        "categories": ["clothing", "vintage"]
+    },
+    {
+        "name": "Mechanical Keyboard",
+        "description": "RGB backlit with tactile blue switches",
+        "price": 85,
+        "categories": ["electronics", "office"]
+    },
+    {
+        "name": "Hydro Flask",
+        "description": "32oz stainless steel vacuum insulated water bottle",
+        "price": 45,
+        "categories": ["outdoors", "accessories"]
+    },
+    {
+        "name": "Leather Journal",
+        "description": "Handmade embossed cover with parchment paper",
+        "price": 25,
+        "categories": ["stationery", "vintage"]
+    },
+    {
+        "name": "Noise Cancelling Headphones",
+        "description": "Wireless over-ear headphones with 30-hour battery",
+        "price": 299,
+        "categories": ["electronics", "audio"]
+    },
+    {
+        "name": "Cast Iron Skillet",
+        "description": "Pre-seasoned 12-inch heavy duty pan",
+        "price": 50,
+        "categories": ["kitchen", "home"]
+    },
+    {
+        "name": "Smart Watch",
+        "description": "Fitness tracker with heart rate monitor and GPS",
+        "price": 199,
+        "categories": ["electronics", "fitness"]
+    },
+    {
+        "name": "Canvas Backpack",
+        "description": "Water-resistant rucksack with laptop sleeve",
+        "price": 65,
+        "categories": ["travel", "clothing"]
+    },
+    {
+        "name": "Yoga Mat",
+        "description": "Eco-friendly non-slip rubber mat",
+        "price": 40,
+        "categories": ["fitness", "wellness"]
+    },
+    {
+        "name": "Espresso Machine",
+        "description": "Automatic milk frother and 15-bar pressure",
+        "price": 150,
+        "categories": ["kitchen", "electronics"]
+    }
+]

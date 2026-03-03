@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Product Gallery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; padding: 24px; background: #fff; color: #333; }
+        h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 16px; }
+        #result { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+        .product-card { padding: 16px; border: 1px solid #e5e5e5; }
+        .product-name { font-weight: 600; margin-bottom: 6px; }
+        .description { font-size: 0.875rem; color: #666; margin-bottom: 8px; }
+        .price { font-size: 0.9rem; }
+        .category-tag { 
+            display: inline-block; 
+            font-size: 0.75rem; 
+            color: #888; 
+            margin-right: 6px; 
+            margin-top: 8px;
+        }
+        button { 
+            padding: 8px 16px; 
+            background: #000; 
+            color: #fff; 
+            border: 1px solid #000; 
+            cursor: pointer; 
+            font-size: 0.875rem; 
+        }
+        button:hover { background: #333; }
+    </style>
+</head>
+<body>
+
+    <h1>Product Catalog</h1>
+    <button id="loadBtn">Load Products</button>
+    
+    <div id="result">
+        </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#loadBtn').click(function() {
+                $.get('products.json', function(data) {
+                    var products = (typeof data === "string") ? JSON.parse(data) : data;
+                    var htmlContent = "";
+
+                    products.forEach(function(product) {
+                        htmlContent += `<div class="product-card">`;
+                        htmlContent += `<div class="product-name">${product.name}</div>`;
+                        htmlContent += `<div class="description">${product.description}</div>`;
+                        htmlContent += `<div class="price">$${product.price}</div>`;
+
+                        product.categories.forEach(function(cat) {
+                            htmlContent += `<span class="category-tag">${cat}</span>`;
+                        });
+                        
+                        htmlContent += `</div>`;
+                    });
+
+                    $('#result').html(htmlContent);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

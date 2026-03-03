@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>FakeStore API Demo</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: system-ui, sans-serif; 
+            padding: 20px; 
+            background: #fff;
+            min-height: 100vh;
+            margin: 0;
+            color: #000;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 30px 0;
+        }
+        h1 { color: #000; margin-top: 0; font-weight: 600; font-size: 1.5em; }
+        .controls { margin-bottom: 25px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .controls label { font-weight: 500; color: #000; }
+        .controls select, .controls input, .controls button { 
+            padding: 8px 12px; 
+            border-radius: 0; 
+            border: 1px solid #000;
+            font-size: 14px;
+            background: #fff;
+            color: #000;
+        }
+        .controls button { 
+            background: #000; 
+            color: #fff; 
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+        .controls button:hover { background: #333; }
+        #apiResults { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 40px;
+        }
+        .product-card { 
+            background: #fff; 
+            overflow: hidden;
+            border: 1px solid #000;
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: contain;
+            background: #fff;
+            padding: 10px;
+        }
+        .product-card .content { padding: 15px; }
+        .product-card .title { font-size: 0.95em; font-weight: 600; color: #000; margin-bottom: 6px; line-height: 1.3; }
+        .product-card .price { font-size: 1.2em; font-weight: 600; margin-bottom: 4px; color: #000; }
+        .product-card .category { font-size: 0.8em; color: #666; text-transform: capitalize; }
+        .product-card .rating { font-size: 0.85em; color: #666; margin-top: 4px; }
+        .doc-section { 
+            margin-top: 30px; 
+            padding-top: 25px; 
+            border-top: 1px solid #000;
+        }
+        .doc-section h2 { color: #000; font-size: 1.2em; margin-bottom: 10px; font-weight: 600; }
+        .doc-section p, .doc-section ul { color: #000; line-height: 1.6; }
+        .doc-section a { color: #000; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>API Demo</h1>
+        
+        <div class="controls">
+            <label for="limit">Limit:</label>
+            <input type="number" id="limit" value="6" min="1" max="20">
+            <label for="category">Category:</label>
+            <select id="category">
+                <option value="">All products</option>
+                <option value="electronics">Electronics</option>
+                <option value="jewelery">Jewelry</option>
+                <option value="men's clothing">Men's clothing</option>
+                <option value="women's clothing">Women's clothing</option>
+            </select>
+            <button id="fetchBtn">Fetch Products</button>
+        </div>
+
+        <div id="apiResults"></div>
+
+        <div class="doc-section">
+            <h2>API Documentation</h2>
+            
+            <p><strong>API Selected:</strong> FakeStore API</p>
+            <p><strong>Why I selected it:</strong> FakeStore API is a free REST API that provides fake product data for e-commerce applications. It returns JSON, requires no authentication, and is ideal for building and testing shopping interfaces, product catalogs, and cart functionality without a real backend.</p>
+            
+            <p><strong>Source:</strong> <a href="https://fakestoreapi.com/" target="_blank">https://fakestoreapi.com/</a></p>
+            
+            <p><strong>Parameters used for the API request:</strong></p>
+            <ul>
+                <li><code>limit</code> – Restricts the number of products returned (e.g., <code>?limit=6</code>). Passed in the query string for <code>GET /products</code>.</li>
+                <li><code>category</code> – When filtering by category, the category name is passed in the path: <code>GET /products/category/{category}</code>. Valid values: electronics, jewelery, men's clothing, women's clothing.</li>
+            </ul>
+            
+            <p><strong>Example use case:</strong> This API is helpful when building an e-commerce product listing page, creating a shopping cart demo, testing product search and filter features, or developing a product detail view. Developers can quickly prototype storefronts with realistic product data including images, prices, and categories.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fetchBtn').addEventListener('click', function() {
+            var limit = document.getElementById('limit').value;
+            limit = Math.min(20, Math.max(1, parseInt(limit) || 6));
+            var category = document.getElementById('category').value;
+            
+            var resultsDiv = document.getElementById('apiResults');
+            var url = category 
+                ? 'https://fakestoreapi.com/products/category/' + encodeURIComponent(category) + '?limit=' + limit
+                : 'https://fakestoreapi.com/products?limit=' + limit;
+
+            fetch(url)
+                .then(function(response) { return response.json(); })
+                .then(function(products) {
+                    var html = '';
+                    
+                    products.forEach(function(product) {
+                        var rating = product.rating ? product.rating.rate + ' ★ (' + product.rating.count + ' reviews)' : '';
+                        
+                        html += '<div class="product-card">';
+                        html += '<img src="' + product.image + '" alt="' + product.title + '">';
+                        html += '<div class="content">';
+                        html += '<div class="title">' + product.title + '</div>';
+                        html += '<div class="price">$' + product.price.toFixed(2) + '</div>';
+                        html += '<div class="category">' + product.category + '</div>';
+                        if (rating) html += '<div class="rating">' + rating + '</div>';
+                        html += '</div></div>';
+                    });
+                    
+                    resultsDiv.innerHTML = html;
+                })
+                .catch(function() {});
+        });
+    </script>
+</body>
+</html>
